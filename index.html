@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login - Anna Monteiro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+
+<body>
+
+<main>
+
+<div class="login-background">
+
+<div class="login-card">
+
+<div class="logo-area">
+
+<img src="logo.png" class="logo" alt="Logo Anna Monteiro">
+
+</div>
+
+
+
+<form id="loginForm">
+
+<div class="input-group">
+
+<i class="fa-solid fa-envelope"></i>
+
+<input
+type="email"
+id="email"
+placeholder="Email"
+required
+autocomplete="email"
+>
+
+</div>
+
+
+
+<div class="input-group">
+
+<i class="fa-solid fa-lock"></i>
+
+<input
+type="password"
+id="password"
+placeholder="Senha"
+required
+autocomplete="current-password"
+>
+
+</div>
+
+
+
+<div id="loginError" style="color:red;margin-bottom:10px;"></div>
+
+
+<button type="submit" class="login-btn">
+
+LOGIN
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</main>
+
+
+
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script defer src="supabase.js"></script>
+
+
+
+<script>
+
+document
+.getElementById("loginForm")
+.addEventListener("submit", async function(e){
+
+e.preventDefault()
+
+const email =
+document.getElementById("email").value.trim()
+
+const password =
+document.getElementById("password").value.trim()
+
+
+const { error } =
+await window.supabaseClient
+.auth
+.signInWithPassword({ email, password })
+
+
+if(error){
+
+document
+.getElementById("loginError")
+.textContent = "Erro no login: " + error.message
+
+}else{
+
+window.location.href = "dashboard.html"
+
+}
+
+})
+
+</script>
+
+
+</body>
+
+</html>

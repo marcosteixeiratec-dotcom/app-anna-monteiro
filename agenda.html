@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Agenda</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+
+<body class="dashboard-body">
+
+
+<div class="app">
+
+
+<!-- HEADER -->
+
+<header class="header">
+
+<h1>Agenda</h1>
+
+<div class="btn-close" onclick="window.location.href='dashboard.html'">
+<i class="fa-solid fa-xmark"></i>
+</div>
+
+</header>
+
+
+
+<!-- CALENDÁRIO -->
+
+<div class="agenda-calendario">
+
+<input
+type="date"
+id="dataCirurgia"
+class="calendario"
+>
+
+</div>
+
+
+
+<!-- FORMULÁRIO -->
+
+<div class="form-cadastro">
+
+
+<div class="linha">
+<label>Paciente:</label>
+<input type="text" id="pacienteCirurgia">
+</div>
+
+
+<div class="linha">
+<label>Médico:</label>
+<input type="text" id="medicoCirurgia">
+</div>
+
+
+<div class="linha">
+<label>Hospital:</label>
+<input type="text" id="hospitalCirurgia">
+</div>
+
+
+<div class="linha">
+<label>Procedimento:</label>
+<input type="text" id="procedimentoCirurgia">
+</div>
+
+
+
+<div class="linha status-options">
+
+<label>Status:</label>
+
+<label>
+<input type="radio" name="statusCirurgia" value="Confirmado" checked>
+Confirmado
+</label>
+
+<label>
+<input type="radio" name="statusCirurgia" value="Pendente">
+Pendente
+</label>
+
+</div>
+
+
+
+<button
+class="btn-salvar"
+onclick="salvarCirurgia()"
+>
+
+Salvar Agendamento
+
+</button>
+
+
+</div>
+
+
+
+<!-- BOTÃO VISUALIZAR CIRURGIAS -->
+
+<div class="area-cirurgias">
+
+<button
+class="btn-toggle"
+onclick="abrirCirurgias()"
+>
+
+Visualizar Cirurgias
+
+</button>
+
+</div>
+
+
+
+<!-- MENU INFERIOR -->
+
+<nav class="menu">
+
+<div class="menu-item"
+onclick="window.location.href='dashboard.html'">
+
+<i class="fa-solid fa-credit-card"></i>
+
+</div>
+
+
+<div class="menu-item"
+onclick="window.location.href='cadastro.html'">
+
+<i class="fa-solid fa-user-plus"></i>
+
+</div>
+
+
+<div class="menu-item"
+onclick="window.location.href='historico.html'">
+
+<i class="fa-solid fa-clock"></i>
+
+</div>
+
+
+<div class="menu-item active">
+
+<i class="fa-solid fa-calendar"></i>
+
+</div>
+
+</nav>
+
+
+</div>
+
+
+
+<!-- MODAL DE CIRURGIAS -->
+
+<div
+id="modalCirurgias"
+class="modal-cirurgias"
+>
+
+<div class="modal-conteudo">
+
+
+<div class="modal-header">
+
+<h2>Últimas Cirurgias</h2>
+
+<button
+class="btn-fechar"
+onclick="fecharCirurgias()"
+>
+
+<i class="fa-solid fa-arrow-left"></i>
+
+</button>
+
+</div>
+
+
+
+<div
+id="listaCirurgiasModal"
+class="modal-lista"
+>
+
+Carregando...
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase.js"></script>
+
+
+<!-- SCRIPT DA AGENDA -->
+
+<script src="agenda.js"></script>
+
+
+</body>
+
+</html>
