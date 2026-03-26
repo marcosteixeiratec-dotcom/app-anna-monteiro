@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Controle</title>
+  <link rel="stylesheet" href="menu.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-wX/V7gkHqPnjpX1w4/e2X8xfRiJSFszxFIO90LC+ERcGQNybD3HfMOg8vpeB+1Z98wM2VbPETHz2IDjWX44hVQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<div id="particles"></div>
+
+<main class="container" aria-label="Painel de Controle">
+
+  <header class="header">
+    <h1 class="title">Painel de Controle</h1>
+    <p class="subtitle">Acesse rapidamente cada seção</p>
+  </header>
+
+  <section class="grid" aria-label="Menu de navegação">
+
+    <button class="card" data-link="resumo.html" aria-label="Ir para Resumo">
+      <i class="fa-regular fa-calendar"></i>
+      <span>Resumo</span>
+    </button>
+
+    <button class="card" data-link="consultar.html" aria-label="Ir para Consultar">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>Consultar</span>
+    </button>
+
+    <button class="card" data-link="historico.html" aria-label="Ir para Histórico">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Histórico</span>
+    </button>
+
+    <button class="card" data-link="mapa.html" aria-label="Ir para Mapa Cirúrgico">
+      <i class="fa-solid fa-book-open"></i>
+      <span>Mapa Cirúrgico</span>
+    </button>
+
+    <button class="card" data-link="marcacao.html" aria-label="Ir para Marcação">
+      <i class="fa-solid fa-phone"></i>
+      <span>Marcação</span>
+    </button>
+
+    <button class="card" data-link="anotacoes.html" aria-label="Ir para Anotações">
+      <i class="fa-solid fa-pen"></i>
+      <span>Anotações</span>
+    </button>
+
+    <button class="card" data-link="relatorios.html" aria-label="Ir para Relatórios">
+      <i class="fa-solid fa-file-lines"></i>
+      <span>Relatórios</span>
+    </button>
+
+    <button class="card" data-link="financeiro.html" aria-label="Ir para Financeiro">
+      <i class="fa-solid fa-dollar-sign"></i>
+      <span>Financeiro</span>
+    </button>
+
+    <button class="card" data-link="cadastrar.html" aria-label="Ir para Cadastrar">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Cadastrar</span>
+    </button>
+
+  </section>
+
+  <button class="logout" aria-label="Sair do aplicativo">Sair do Aplicativo</button>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-database.js"></script>
+<script src="menu.js"></script>
+
+</body>
+</html>

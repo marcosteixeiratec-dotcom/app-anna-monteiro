@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anotações</title>
+
+  <link rel="stylesheet" href="anotacoes.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-wX/V7gkHqPnjpX1w4/e2X8xfRiJSFszxFIO90LC+ERcGQNybD3HfMOg8vpeB+1Z98wM2VbPETHz2IDjWX44hVQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <div id="particles"></div>
+
+  <main class="container" aria-label="Tela de Anotações">
+    <section class="card" aria-labelledby="anotacoes-title">
+      <header class="header">
+        <h1 id="anotacoes-title">Anotações</h1>
+        <button class="close" aria-label="Fechar anotações">✕</button>
+      </header>
+
+      <div class="scroll-area">
+        <!-- Painel de Busca -->
+        <div class="search-panel" role="search" aria-label="Buscar anotações">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-input" placeholder="Buscar anotações..." autocomplete="off">
+            <button id="clear-search" class="clear-btn" aria-label="Limpar busca">✕</button>
+          </div>
+        </div>
+
+        <!-- Formulário de Anotação -->
+        <form id="anotacao-form" class="form-panel" novalidate>
+          <div class="panel-header">
+            <h2>Nova Anotação</h2>
+          </div>
+          
+          <div class="form-content">
+            <div class="form-group">
+              <label for="titulo">Título</label>
+              <input id="titulo" name="titulo" type="text" required placeholder="Digite um título para a anotação" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+              <label for="categoria">Categoria</label>
+              <select id="categoria" name="categoria" required>
+                <option value="">Selecione uma categoria</option>
+                <option value="paciente">Paciente</option>
+                <option value="cirurgia">Cirurgia</option>
+                <option value="financeiro">Financeiro</option>
+                <option value="geral">Geral</option>
+                <option value="urgente">Urgente</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="conteudo">Anotação</label>
+              <textarea id="conteudo" name="conteudo" required placeholder="Digite sua anotação aqui..." rows="4"></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="data-lembrete">Lembrete</label>
+                <input id="data-lembrete" name="data-lembrete" type="date">
+              </div>
+
+              <div class="form-group">
+                <label for="prioridade">Prioridade</label>
+                <select id="prioridade" name="prioridade">
+                  <option value="baixa">Baixa</option>
+                  <option value="media" selected>Média</option>
+                  <option value="alta">Alta</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="salvar" aria-label="Salvar anotação">Salvar</button>
+          </div>
+        </form>
+
+        <!-- Filtros -->
+        <div class="filter-panel" role="region" aria-label="Filtrar anotações">
+          <div class="filter-header">
+            <h3>Filtrar por Categoria</h3>
+          </div>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="todas" aria-label="Mostrar todas anotações">
+              <i class="fas fa-list"></i> Todas
+            </button>
+            <button class="filter-tab" data-filter="paciente" aria-label="Filtrar pacientes">
+              <i class="fas fa-user"></i> Paciente
+            </button>
+            <button class="filter-tab" data-filter="cirurgia" aria-label="Filtrar cirurgias">
+              <i class="fas fa-procedures"></i> Cirurgia
+            </button>
+            <button class="filter-tab" data-filter="financeiro" aria-label="Filtrar financeiro">
+              <i class="fas fa-dollar-sign"></i> Financeiro
+            </button>
+            <button class="filter-tab" data-filter="geral" aria-label="Filtrar gerais">
+              <i class="fas fa-clipboard"></i> Geral
+            </button>
+            <button class="filter-tab" data-filter="urgente" aria-label="Filtrar urgentes">
+              <i class="fas fa-exclamation-triangle"></i> Urgente
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de Anotações -->
+        <div class="list-panel" role="region" aria-label="Lista de anotações">
+          <div class="list-header">
+            <h2>Suas Anotações</h2>
+            <div class="list-controls">
+              <select id="sort-select" class="sort-select" aria-label="Ordenar anotações">
+                <option value="recentes">Mais recentes</option>
+                <option value="antigas">Mais antigas</option>
+                <option value="prioridade">Prioridade</option>
+                <option value="titulo">Título</option>
+              </select>
+              <button id="refresh-list" class="refresh-btn" aria-label="Atualizar lista">
+                <i class="fas fa-sync-alt"></i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="notes-scroll-area">
+            <ul id="anotacoes-list" class="notes-list" role="list"></ul>
+            <div id="empty-state" class="empty-state" role="status" style="display: none;">
+              <i class="fas fa-sticky-note"></i>
+              <p>Nenhuma anotação encontrada</p>
+              <small>Crie sua primeira anotação acima</small>
+            </div>
+          </div>
+        </div>
+      </div> <!-- .scroll-area -->
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-database.js"></script>
+  <script src="anotacoes.js"></script>
+</body>
+</html>

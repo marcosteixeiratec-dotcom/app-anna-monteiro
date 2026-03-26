@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resumo</title>
+
+  <link rel="stylesheet" href="resumo.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-wX/V7gkHqPnjpX1w4/e2X8xfRiJSFszxFIO90LC+ERcGQNybD3HfMOg8vpeB+1Z98wM2VbPETHz2IDjWX44hVQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <div id="particles"></div>
+
+  <main class="container" aria-label="Tela de Resumo Financeiro">
+    <section class="card" aria-labelledby="resumo-title">
+      <header class="header">
+        <h1 id="resumo-title">Resumo Financeiro</h1>
+        <button class="close" aria-label="Voltar ao menu">✕</button>
+      </header>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <h2>Total Registrado</h2>
+          <p class="value">R$ 24.500,00</p>
+          <p class="label">Média mensal</p>
+        </article>
+
+        <article class="stat-card">
+          <h2>Recebido</h2>
+          <p class="value">R$ 18.880,00</p>
+          <p class="label">Último mês</p>
+        </article>
+
+        <article class="stat-card">
+          <h2>A receber</h2>
+          <p class="value">R$ 5.620,00</p>
+          <p class="label">Em aberto</p>
+        </article>
+
+        <article class="stat-card">
+          <h2>Procedimentos</h2>
+          <p class="value">32</p>
+          <p class="label">Últimos 30 dias</p>
+        </article>
+      </div>
+
+      <div class="resumo-list" role="list" aria-label="Resumo das últimas negociações">
+        <article class="list-item" role="listitem">
+          <div>
+            <h3>Artroscopia de Joelho</h3>
+            <p>Paciente: Fulano de Tal</p>
+          </div>
+          <div class="item-meta">
+            <span class="value">R$ 3.200,00</span>
+            <span class="status paid">Pago</span>
+          </div>
+        </article>
+
+        <article class="list-item" role="listitem">
+          <div>
+            <h3>Consulta de Revisão</h3>
+            <p>Paciente: Maria Silva</p>
+          </div>
+          <div class="item-meta">
+            <span class="value">R$ 420,00</span>
+            <span class="status pending">Pendente</span>
+          </div>
+        </article>
+
+        <article class="list-item" role="listitem">
+          <div>
+            <h3>Prótese de Quadril</h3>
+            <p>Paciente: José Souza</p>
+          </div>
+          <div class="item-meta">
+            <span class="value">R$ 8.900,00</span>
+            <span class="status paid">Pago</span>
+          </div>
+        </article>
+
+        <article class="list-item" role="listitem">
+          <div>
+            <h3>Fisioterapia</h3>
+            <p>Paciente: Ana Martins</p>
+          </div>
+          <div class="item-meta">
+            <span class="value">R$ 512,00</span>
+            <span class="status pending">Pendente</span>
+          </div>
+        </article>
+      </div>
+
+      <button class="btn-primary" id="btn-export">Exportar Relatório</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-database.js"></script>
+  <script src="resumo.js"></script>
+</body>
+</html>

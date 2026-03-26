@@ -1,133 +1,57 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt-br">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Login - Anna Monteiro</title>
-
-<link rel="stylesheet" href="style.css">
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Anna Monteiro</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-
-
 <body>
+<div id="particles"></div>
 
-<main>
+<main class="container" aria-label="Tela de login">
+  <section class="login-card" aria-labelledby="login-title">
+    <div class="logo">
+      <img src="logo.png" alt="Logo Anna Monteiro">
+    </div>
 
-<div class="login-background">
+    <p class="subtitulo">Acesse sua conta para continuar</p>
 
-<div class="login-card">
+    <form id="form" novalidate>
+      <div class="input-group">
+        <label for="email" class="sr-only">Email</label>
+        <span class="icon"><i class="fa-regular fa-envelope"></i></span>
+        <input id="email" name="email" type="email" placeholder="Email" required autocomplete="username">
+      </div>
 
-<div class="logo-area">
+      <div class="input-group">
+        <label for="password" class="sr-only">Senha</label>
+        <span class="icon"><i class="fa-solid fa-lock"></i></span>
+        <input id="password" name="password" type="password" placeholder="Senha" required autocomplete="current-password">
+      </div>
 
-<img src="logo.png" class="logo" alt="Logo Anna Monteiro">
+      <div class="check-row">
+        <label>
+          <input id="show-password" type="checkbox">
+          Mostrar senha
+        </label>
+        <a href="#" class="forgot">Esqueceu a senha?</a>
+      </div>
 
-</div>
+      <button type="submit" class="btn-primary">Entrar</button>
+    </form>
 
-
-
-<form id="loginForm">
-
-<div class="input-group">
-
-<i class="fa-solid fa-envelope"></i>
-
-<input
-type="email"
-id="email"
-placeholder="Email"
-required
-autocomplete="email"
->
-
-</div>
-
-
-
-<div class="input-group">
-
-<i class="fa-solid fa-lock"></i>
-
-<input
-type="password"
-id="password"
-placeholder="Senha"
-required
-autocomplete="current-password"
->
-
-</div>
-
-
-
-<div id="loginError" style="color:red;margin-bottom:10px;"></div>
-
-
-<button type="submit" class="login-btn">
-
-LOGIN
-
-</button>
-
-</form>
-
-</div>
-
-</div>
-
+    <div id="login-message" class="login-message" aria-live="polite"></div>
+  </section>
 </main>
 
-
-
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script defer src="supabase.js"></script>
-
-
-
-<script>
-
-document
-.getElementById("loginForm")
-.addEventListener("submit", async function(e){
-
-e.preventDefault()
-
-const email =
-document.getElementById("email").value.trim()
-
-const password =
-document.getElementById("password").value.trim()
-
-
-const { error } =
-await window.supabaseClient
-.auth
-.signInWithPassword({ email, password })
-
-
-if(error){
-
-document
-.getElementById("loginError")
-.textContent = "Erro no login: " + error.message
-
-}else{
-
-window.location.href = "dashboard.html"
-
-}
-
-})
-
-</script>
-
-
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-database.js"></script>
+<script src="script.js"></script>
 </body>
-
 </html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatórios</title>
+
+  <link rel="stylesheet" href="relatorios.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-wX/V7gkHqPnjpX1w4/e2X8xfRiJSFszxFIO90LC+ERcGQNybD3HfMOg8vpeB+1Z98wM2VbPETHz2IDjWX44hVQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <div id="particles"></div>
+
+  <main class="container" aria-label="Tela de Relatórios">
+    <section class="card" aria-labelledby="relatorios-title">
+      <header class="header">
+        <h1 id="relatorios-title">Relatórios</h1>
+        <button class="close" aria-label="Fechar relatórios">✕</button>
+      </header>
+
+      <div class="scroll-area">
+        <!-- Painel de Período -->
+        <div class="period-panel" role="region" aria-label="Selecionar período">
+          <div class="panel-header">
+            <h2>Período do Relatório</h2>
+          </div>
+          <div class="period-content">
+            <div class="period-options">
+              <button class="period-btn active" data-period="hoje" aria-label="Relatório de hoje">
+                <i class="fas fa-calendar-day"></i> Hoje
+              </button>
+              <button class="period-btn" data-period="semana" aria-label="Relatório da semana">
+                <i class="fas fa-calendar-week"></i> Semana
+              </button>
+              <button class="period-btn" data-period="mes" aria-label="Relatório do mês">
+                <i class="fas fa-calendar-alt"></i> Mês
+              </button>
+              <button class="period-btn" data-period="ano" aria-label="Relatório do ano">
+                <i class="fas fa-calendar"></i> Ano
+              </button>
+              <button class="period-btn" data-period="personalizado" aria-label="Período personalizado">
+                <i class="fas fa-calendar-range"></i> Personalizado
+              </button>
+            </div>
+            
+            <div class="custom-period" id="custom-period" style="display: none;">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="data-inicio">Data Início</label>
+                  <input type="date" id="data-inicio" name="data-inicio">
+                </div>
+                <div class="form-group">
+                  <label for="data-fim">Data Fim</label>
+                  <input type="date" id="data-fim" name="data-fim">
+                </div>
+              </div>
+            </div>
+            
+            <button class="gerar-btn" aria-label="Gerar relatório">
+              <i class="fas fa-chart-line"></i> Gerar Relatório
+            </button>
+          </div>
+        </div>
+
+        <!-- Resumo Geral -->
+        <div class="summary-panel" role="region" aria-labelledby="summary-title">
+          <div class="summary-header">
+            <h2 id="summary-title">Resumo Geral</h2>
+            <button class="export-btn" aria-label="Exportar relatório">
+              <i class="fas fa-download"></i> Exportar
+            </button>
+          </div>
+          
+          <div class="summary-cards">
+            <div class="summary-card">
+              <div class="card-icon money">
+                <i class="fas fa-money-bill-wave"></i>
+              </div>
+              <div class="card-content">
+                <h3>Total Faturado</h3>
+                <p class="value">R$ 15.450,00</p>
+                <span class="change positive">+12.5%</span>
+              </div>
+            </div>
+            
+            <div class="summary-card">
+              <div class="card-icon surgery">
+                <i class="fas fa-user-md"></i>
+              </div>
+              <div class="card-content">
+                <h3>Cirurgias Realizadas</h3>
+                <p class="value">23</p>
+                <span class="change positive">+8.2%</span>
+              </div>
+            </div>
+            
+            <div class="summary-card">
+              <div class="card-icon patients">
+                <i class="fas fa-user-injured"></i>
+              </div>
+              <div class="card-content">
+                <h3>Pacientes Atendidos</h3>
+                <p class="value">18</p>
+                <span class="change negative">-3.1%</span>
+              </div>
+            </div>
+            
+            <div class="summary-card">
+              <div class="card-icon hours">
+                <i class="fas fa-business-time"></i>
+              </div>
+              <div class="card-content">
+                <h3>Horas Trabalhadas</h3>
+                <p class="value">156h</p>
+                <span class="change positive">+5.7%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="charts-panel" role="region" aria-labelledby="charts-title">
+          <div class="panel-header">
+            <h2 id="charts-title">Análise Gráfica</h2>
+          </div>
+          
+          <div class="chart-tabs">
+            <button class="chart-tab active" data-chart="faturamento" aria-label="Gráfico de faturamento">
+              <i class="fas fa-chart-line"></i> Faturamento
+            </button>
+            <button class="chart-tab" data-chart="cirurgias" aria-label="Gráfico de cirurgias">
+              <i class="fas fa-chart-bar"></i> Cirurgias
+            </button>
+            <button class="chart-tab" data-chart="pacientes" aria-label="Gráfico de pacientes">
+              <i class="fas fa-chart-pie"></i> Pacientes
+            </button>
+          </div>
+          
+          <div class="chart-container">
+            <div class="chart-placeholder">
+              <i class="fas fa-chart-line"></i>
+              <p>Gráfico de Faturamento</p>
+              <small>Visualização dos dados do período selecionado</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista Detalhada -->
+        <div class="details-panel" role="region" aria-labelledby="details-title">
+          <div class="details-header">
+            <h2 id="details-title">Detalhes do Período</h2>
+            <div class="details-controls">
+              <select id="sort-details" class="sort-select" aria-label="Ordenar detalhes">
+                <option value="data">Data</option>
+                <option value="valor">Valor</option>
+                <option value="paciente">Paciente</option>
+                <option value="procedimento">Procedimento</option>
+              </select>
+              <button id="refresh-details" class="refresh-btn" aria-label="Atualizar detalhes">
+                <i class="fas fa-sync-alt"></i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="details-scroll-area">
+            <ul id="details-list" class="details-list" role="list"></ul>
+            <div id="empty-details" class="empty-state" role="status" style="display: none;">
+              <i class="fas fa-chart-bar"></i>
+              <p>Nenhum dado encontrado</p>
+              <small>Selecione um período para gerar o relatório</small>
+            </div>
+          </div>
+        </div>
+      </div> <!-- .scroll-area -->
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-database.js"></script>
+  <script src="relatorios.js"></script>
+</body>
+</html>

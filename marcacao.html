@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marcação de Cirurgias</title>
+
+  <link rel="stylesheet" href="marcacao.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-wX/V7gkHqPnjpX1w4/e2X8xfRiJSFszxFIO90LC+ERcGQNybD3HfMOg8vpeB+1Z98wM2VbPETHz2IDjWX44hVQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <div id="particles"></div>
+
+  <main class="container" aria-label="Tela de Marcação de Cirurgias">
+    <section class="card" aria-labelledby="marcacao-title">
+      <header class="header">
+        <h1 id="marcacao-title">Marcação de Cirurgias</h1>
+        <button class="close" aria-label="Fechar marcação">✕</button>
+      </header>
+
+      <form id="marcacao-form" class="form" novalidate>
+        <div class="form-group">
+          <label for="nome">Nome do Paciente</label>
+          <input id="nome" name="nome" type="text" required placeholder="Insira o nome" autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="procedimento">Procedimento</label>
+          <input id="procedimento" name="procedimento" type="text" required placeholder="Ex: Artroscopia de Joelho">
+        </div>
+
+        <div class="form-group">
+          <label for="hospital">Hospital / Clínica</label>
+          <input id="hospital" name="hospital" type="text" required placeholder="Nome do local">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="data">Data</label>
+            <input id="data" name="data" type="date" required>
+          </div>
+
+          <div class="form-group">
+            <label for="horario">Horário</label>
+            <input id="horario" name="horario" type="time" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select id="status" name="status" required>
+            <option value="pendente">Pendente</option>
+            <option value="agendado">Agendado</option>
+            <option value="confirmado">Confirmado</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Salvar Marcação</button>
+      </form>
+
+      <div class="list-container">
+        <h2>Cirurgias Agendadas</h2>
+        <ul id="agendamentos" class="list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-database.js"></script>
+  <script src="marcacao.js"></script>
+</body>
+</html>

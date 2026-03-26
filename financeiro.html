@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financeiro</title>
+
+  <link rel="stylesheet" href="financeiro.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-wX/V7gkHqPnjpX1w4/e2X8xfRiJSFszxFIO90LC+ERcGQNybD3HfMOg8vpeB+1Z98wM2VbPETHz2IDjWX44hVQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <div id="particles"></div>
+
+  <main class="container" aria-label="Tela de Financeiro">
+    <section class="card" aria-labelledby="financeiro-title">
+      <header class="header">
+        <h1 id="financeiro-title">Financeiro</h1>
+        <button class="close" aria-label="Fechar financeiro">✕</button>
+      </header>
+
+      <div class="scroll-area">
+        <!-- Painel de Período -->
+        <div class="period-panel" role="region" aria-label="Selecionar período">
+          <div class="panel-header">
+            <h2>Período</h2>
+          </div>
+          <div class="period-content">
+            <div class="period-options">
+              <button class="period-btn active" data-period="hoje" aria-label="Hoje">
+                <i class="fas fa-calendar-day"></i> Hoje
+              </button>
+              <button class="period-btn" data-period="semana" aria-label="Semana">
+                <i class="fas fa-calendar-week"></i> Semana
+              </button>
+              <button class="period-btn" data-period="mes" aria-label="Mês">
+                <i class="fas fa-calendar-alt"></i> Mês
+              </button>
+              <button class="period-btn" data-period="ano" aria-label="Ano">
+                <i class="fas fa-calendar"></i> Ano
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumo Financeiro -->
+        <div class="summary-panel" role="region" aria-labelledby="summary-title">
+          <div class="summary-header">
+            <h2 id="summary-title">Resumo Financeiro</h2>
+            <div class="summary-actions">
+              <button class="action-btn income" aria-label="Adicionar receita">
+                <i class="fas fa-plus"></i> Receita
+              </button>
+              <button class="action-btn expense" aria-label="Adicionar despesa">
+                <i class="fas fa-minus"></i> Despesa
+              </button>
+            </div>
+          </div>
+          
+          <div class="summary-cards">
+            <div class="summary-card">
+              <div class="card-icon income">
+                <i class="fas fa-arrow-up"></i>
+              </div>
+              <div class="card-content">
+                <h3>Entradas</h3>
+                <p class="value">R$ 25.450,00</p>
+                <span class="change positive">+15.3%</span>
+              </div>
+            </div>
+            
+            <div class="summary-card">
+              <div class="card-icon expense">
+                <i class="fas fa-arrow-down"></i>
+              </div>
+              <div class="card-content">
+                <h3>Saídas</h3>
+                <p class="value">R$ 8.320,00</p>
+                <span class="change negative">+5.2%</span>
+              </div>
+            </div>
+            
+            <div class="summary-card highlight">
+              <div class="card-icon balance">
+                <i class="fas fa-wallet"></i>
+              </div>
+              <div class="card-content">
+                <h3>Saldo</h3>
+                <p class="value">R$ 17.130,00</p>
+                <span class="change positive">+22.8%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="charts-panel" role="region" aria-labelledby="charts-title">
+          <div class="panel-header">
+            <h2 id="charts-title">Fluxo de Caixa</h2>
+          </div>
+          
+          <div class="chart-tabs">
+            <button class="chart-tab active" data-chart="entradas" aria-label="Gráfico de entradas">
+              <i class="fas fa-chart-line"></i> Entradas
+            </button>
+            <button class="chart-tab" data-chart="saidas" aria-label="Gráfico de saídas">
+              <i class="fas fa-chart-bar"></i> Saídas
+            </button>
+            <button class="chart-tab" data-chart="comparativo" aria-label="Gráfico comparativo">
+              <i class="fas fa-chart-pie"></i> Comparativo
+            </button>
+          </div>
+          
+          <div class="chart-container">
+            <div class="chart-placeholder">
+              <i class="fas fa-chart-line"></i>
+              <p>Fluxo de Entradas</p>
+              <small>Visualização do período selecionado</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista de Transações -->
+        <div class="transactions-panel" role="region" aria-labelledby="transactions-title">
+          <div class="transactions-header">
+            <h2 id="transactions-title">Transações</h2>
+            <div class="transactions-controls">
+              <select id="filter-type" class="filter-select" aria-label="Filtrar por tipo">
+                <option value="todos">Todos</option>
+                <option value="receita">Receitas</option>
+                <option value="despesa">Despesas</option>
+              </select>
+              <select id="sort-transactions" class="sort-select" aria-label="Ordenar transações">
+                <option value="data">Data</option>
+                <option value="valor">Valor</option>
+                <option value="descricao">Descrição</option>
+              </select>
+              <button id="refresh-transactions" class="refresh-btn" aria-label="Atualizar transações">
+                <i class="fas fa-sync-alt"></i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="transactions-scroll-area">
+            <ul id="transactions-list" class="transactions-list" role="list"></ul>
+            <div id="empty-transactions" class="empty-state" role="status" style="display: none;">
+              <i class="fas fa-wallet"></i>
+              <p>Nenhuma transação encontrada</p>
+              <small>Adicione uma receita ou despesa</small>
+            </div>
+          </div>
+        </div>
+      </div> <!-- .scroll-area -->
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-database.js"></script>
+  <script src="financeiro.js"></script>
+</body>
+</html>

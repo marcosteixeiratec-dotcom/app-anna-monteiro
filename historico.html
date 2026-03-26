@@ -1,79 +1,81 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt-br">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico</title>
 
-<meta charset="UTF-8">
-<title>Histórico</title>
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link rel="stylesheet" href="style.css">
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+  <link rel="stylesheet" href="historico.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-wX/V7gkHqPnjpX1w4/e2X8xfRiJSFszxFIO90LC+ERcGQNybD3HfMOg8vpeB+1Z98wM2VbPETHz2IDjWX44hVQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
+<body>
+  <div id="particles"></div>
 
+  <main class="container" aria-label="Tela de histórico">
+    <section class="card" aria-labelledby="historico-title">
+      <header class="header">
+        <h1 id="historico-title">Histórico</h1>
+        <button class="close" aria-label="Fechar histórico">✕</button>
+      </header>
 
-<body class="dashboard-body">
+      <div class="scroll-area">
+        <div class="summary-panel" role="region" aria-labelledby="summary-title">
+        <div class="summary-header">
+          <h2 id="summary-title">Painel de Resumo</h2>
+        </div>
 
-<div class="app">
+        <div class="summary-content">
+          <h3>Paciente: Fulano de Tal</h3>
+          <p><strong>Cirurgia:</strong> Artroscopia de Joelho</p>
+          <p><strong>Valor:</strong> R$ 500,00</p>
+          <p><strong>Status:</strong> <span class="status-pending">A pagar</span></p>
+          <p><strong>Médico:</strong> Pedro Badim</p>
+        </div>
 
+        <button class="refresh" aria-label="Atualizar dados">
+          <i class="fas fa-sync-alt"></i> Atualizar Dados
+        </button>
+      </div>
 
-<header class="header">
+      <div class="lista" role="list" aria-label="Lista de registros históricos">
+        <article class="item" role="listitem">
+          <h3>Paciente: Fulano de Tal</h3>
+          <p><strong>Procedimento:</strong> Consulta de Acompanhamento</p>
+          <p><strong>Data:</strong> 02/02/2025</p>
+          <button class="btn-small" aria-label="Ver detalhes da consulta">Ver Detalhes</button>
+        </article>
 
-<h1>Histórico</h1>
+        <article class="item" role="listitem">
+          <h3>Paciente: Fulano de Tal</h3>
+          <p><strong>Procedimento:</strong> Retorno pós-operatório</p>
+          <p><strong>Data:</strong> 10/02/2025</p>
+          <button class="btn-small" aria-label="Ver detalhes do retorno">Ver Detalhes</button>
+        </article>
 
-<button class="btn-close" onclick="window.location.href='dashboard.html'">
-<i class="fa-solid fa-xmark"></i>
-</button>
+        <article class="item" role="listitem">
+          <h3>Paciente: Fulano de Tal</h3>
+          <p><strong>Procedimento:</strong> Fisioterapia</p>
+          <p><strong>Data:</strong> 20/02/2025</p>
+          <button class="btn-small" aria-label="Ver detalhes da fisioterapia">Ver Detalhes</button>
+        </article>
 
-</header>
+        <article class="item" role="listitem">
+          <h3>Paciente: Fulano de Tal</h3>
+          <p><strong>Procedimento:</strong> Consulta Final</p>
+          <p><strong>Data:</strong> 05/03/2025</p>
+          <button class="btn-small" aria-label="Ver detalhes da consulta final">Ver Detalhes</button>
+        </article>
+      </div>
+      </div> <!-- .scroll-area -->
+    </section>
+  </main>
 
-
-
-<section class="historico">
-
-<div id="listaNotas"></div>
-
-</section>
-
-
-
-<nav class="menu">
-
-<div class="menu-item" onclick="window.location.href='dashboard.html'">
-<i class="fa-solid fa-credit-card"></i>
-</div>
-
-<div class="menu-item" onclick="window.location.href='cadastro.html'">
-<i class="fa-solid fa-user-plus"></i>
-</div>
-
-<div class="menu-item active">
-<i class="fa-solid fa-clock"></i>
-</div>
-
-<div class="menu-item" onclick="window.location.href='agenda.html'">
-<i class="fa-solid fa-calendar"></i>
-</div>
-
-</nav>
-
-
-</div>
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-<script src="supabase.js"></script>
-
-<script src="historico.js"></script>
-
-
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-database.js"></script>
+  <script src="historico.js"></script>
 </body>
-
 </html>

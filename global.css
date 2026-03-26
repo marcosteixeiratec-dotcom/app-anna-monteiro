@@ -1,0 +1,246 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* FUNDO GERAL */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #f29fbf;
+}
+
+/* CONTAINER (TELA MOBILE FIXA) */
+.container {
+  width: 400px;
+  height: 850px;
+
+  border-radius: 30px;
+  overflow: hidden;
+
+  position: relative;
+
+  background: linear-gradient(160deg, #3a1022, #1f0812);
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.6),
+    inset 0 2px 5px rgba(255,255,255,0.05);
+}
+
+/* FUNDO INTERNO SUAVE */
+.container::before {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  top: -20%;
+  left: -20%;
+
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), transparent),
+    radial-gradient(circle at 80% 70%, rgba(255,77,109,0.15), transparent);
+
+  z-index: 0;
+}
+
+/* CARD */
+.card {
+  position: absolute;
+  inset: 0;
+
+  padding: 15px;
+
+  background: linear-gradient(135deg, #852d4a, #b42558);
+  backdrop-filter: blur(20px);
+
+  border-radius: 30px;
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.1),
+    inset 0 -5px 15px rgba(0,0,0,0.6);
+
+  z-index: 1;
+
+  overflow-y: auto;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  font-size: 22px;
+  font-weight: 500;
+  color: #f5c6cf;
+  letter-spacing: 1px;
+}
+
+/* BOTÃO FECHAR */
+.close {
+  background: linear-gradient(145deg, #5a1c2f, #2c0b16);
+  border: none;
+
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+
+  color: #ff6b88;
+  font-size: 16px;
+
+  cursor: pointer;
+
+  box-shadow:
+    4px 4px 10px rgba(0,0,0,0.6),
+    -2px -2px 5px rgba(255,255,255,0.05);
+
+  transition: 0.2s;
+}
+
+.close:hover {
+  transform: scale(1.05);
+}
+
+.close:active {
+  box-shadow:
+    inset 3px 3px 8px rgba(0,0,0,0.6);
+}
+
+/* FORM */
+.form-group {
+  margin-bottom: 0%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* LABEL */
+label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #d9a8b3;
+}
+
+/* INPUTS */
+input,
+textarea {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+
+  background: #2a0d18;
+  color: #fff;
+  font-size: 14px;
+
+  box-shadow:
+    inset 4px 4px 8px rgba(0,0,0,0.7),
+    inset -2px -2px 5px rgba(255,255,255,0.05);
+
+  transition: 0.25s;
+}
+
+/* FOCO */
+input:focus,
+textarea:focus {
+  box-shadow:
+    inset 4px 4px 10px rgba(0,0,0,0.9),
+    0 0 10px rgba(255,77,109,0.4);
+}
+
+/* TEXTAREA */
+textarea {
+  height: 100px;
+  resize: none;
+}
+
+/* RADIO GROUP */
+.radio-group {
+  display: flex;
+  gap: 25px;
+  margin-top: 5px;
+}
+
+/* RADIO LABEL */
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #d9a8b3;
+}
+
+/* RADIO CUSTOM */
+.radio-group input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+
+  border-radius: 50%;
+  background: #2a0d18;
+
+  box-shadow:
+    inset 3px 3px 6px rgba(0,0,0,0.7);
+
+  cursor: pointer;
+}
+
+/* RADIO CHECKED */
+.radio-group input:checked {
+  background: radial-gradient(circle, #ff4d6d 40%, #2a0d18 41%);
+}
+
+/* BOTÃO SALVAR */
+.salvar {
+  margin-top: 20px;
+  padding: 14px;
+
+  border-radius: 14px;
+  border: none;
+
+  background: linear-gradient(145deg, #f7729a, #7a1c3b);
+  color: white;
+
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  box-shadow:
+    6px 6px 15px rgba(0,0,0,0.6),
+    -2px -2px 5px rgba(255,255,255,0.05);
+
+  transition: 0.2s;
+}
+
+/* HOVER */
+.salvar:hover {
+  transform: translateY(-2px);
+}
+
+/* CLICK */
+.salvar:active {
+  transform: scale(0.97);
+
+  box-shadow:
+    inset 4px 4px 10px rgba(0,0,0,0.7);
+}
+
+/* SCROLL SUAVE */
+.card::-webkit-scrollbar {
+  width: 5px;
+}
+
+.card::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+}
+

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Cirúrgico</title>
+
+  <link rel="stylesheet" href="mapa.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-wX/V7gkHqPnjpX1w4/e2X8xfRiJSFszxFIO90LC+ERcGQNybD3HfMOg8vpeB+1Z98wM2VbPETHz2IDjWX44hVQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <div id="particles"></div>
+
+  <main class="container" aria-label="Tela de mapa cirúrgico">
+    <section class="card" aria-labelledby="map-title">
+      <header class="header">
+        <h1 id="map-title">Mapa Cirúrgico</h1>
+        <button class="close" aria-label="Fechar mapa">✕</button>
+      </header>
+
+      <div class="map-controls">
+        <input type="text" id="search-location" placeholder="Buscar hospital / paciente" aria-label="Buscar localização">
+        <button id="btn-search" class="btn-secondary"><i class="fas fa-search"></i> Buscar</button>
+      </div>
+
+      <div id="map" aria-label="Mapa com localização de cirurgias" role="application">
+        <div class="map-overlay">
+          <h2>Hospitais Próximos</h2>
+          <ul>
+            <li><strong>Hospital Anna</strong> - 2,4 km</li>
+            <li><strong>Clínica Cirúrgica Top</strong> - 3,1 km</li>
+            <li><strong>Centro Ortopédico</strong> - 4,2 km</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-dot paid"></span><small>Cirurgias concluídas</small>
+        <span class="legend-dot pending"></span><small>Cirurgias pendentes</small>
+      </div>
+
+      <div class="schedule">
+        <h3>Próximas Cirurgias</h3>
+        <ul>
+          <li>05/04 - Artroscopia (Hospital Anna)</li>
+          <li>07/04 - Prótese de Quadril (Clínica Cirúrgica Top)</li>
+          <li>10/04 - Fisioterapia Intensiva (Centro Ortopédico)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-database.js"></script>
+  <script src="mapa.js"></script>
+</body>
+</html>
